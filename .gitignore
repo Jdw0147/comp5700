@@ -1,0 +1,11 @@
+__pycache__/
+*.pyc
+.pytest_cache/
+.venv/
+comp5700-venv/
+output/
+build/
+dist/
+*.spec
+dockerfiles.zip
+dockerfiles/

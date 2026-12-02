@@ -1,0 +1,32 @@
+name: Tests
+
+# Runs all Task-1, Task-2 and Task-3 test cases whenever someone pushes to the repository
+# or opens a pull request (this includes forks), and whenever it is started by hand.
+# Note: GitHub cannot run anything when somebody types `git pull` on their own computer;
+# a push or pull request is the event that triggers a workflow.
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    env:
+      # Use the small CPU build of PyTorch instead of the large CUDA build
+      PIP_EXTRA_INDEX_URL: https://download.pytorch.org/whl/cpu
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Install requirements
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+
+      - name: Run all test cases (Task 1, 2 and 3)
+        run: python -m pytest -v
